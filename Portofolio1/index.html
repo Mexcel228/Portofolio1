@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Gojo Satoru (Web Designer)</title>
+    <!-- Memuat Tailwind CSS CDN untuk styling yang mudah dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Font Awesome untuk ikon-ikon sosial dan layanan -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" xintegrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKx3n/p9b44o9Hq1iNq1r3mDWEA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Menggunakan font Inter dan memastikan smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* Warna latar belakang gelap */
+            color: #f0f6fc; /* Warna teks terang */
+        }
+        /* Styling khusus untuk bagian hero/banner */
+        .hero-clip-path {
+            /* Membuat bentuk segitiga besar menggunakan clip-path */
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 30% 100%);
+        }
+        @media (max-width: 768px) {
+            .hero-clip-path {
+                /* Bentuk yang berbeda untuk layar kecil/mobile */
+                clip-path: polygon(0 0, 100% 0, 100% 70%, 0% 100%);
+            }
+        }
+        /* Kustom CSS untuk efek kursor mengetik */
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.5rem; /* Menyesuaikan tinggi kursor dengan ukuran teks */
+            background-color: #00BFFF;
+            animation: blink 0.7s infinite;
+            margin-left: 2px;
+            vertical-align: middle;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Kelas untuk animasi Fade-in on Scroll */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+    <!-- Konfigurasi Tailwind untuk warna kustom -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#0d1117',
+                        'secondary-dark': '#161b22',
+                        'accent-blue': '#00BFFF', /* Biru muda cerah */
+                        'text-light': '#f0f6fc',
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased">
+
+    <!-- 1. Header Navigasi -->
+    <header class="sticky top-0 z-50 bg-primary-dark/95 backdrop-blur-sm shadow-lg">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <a href="#home" class="text-xl font-bold text-accent-blue">Portofolio.</a>
+            
+            <!-- Tautan Navigasi Desktop -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-text-light hover:text-accent-blue transition duration-300">Home</a>
+                <a href="#about" class="text-text-light hover:text-accent-blue transition duration-300">About</a>
+                <a href="#services" class="text-text-light hover:text-accent-blue transition duration-300">Services</a>
+                <a href="#portfolio" class="text-text-light hover:text-accent-blue transition duration-300">Portfolio</a>
+                <a href="#contact" class="text-text-light hover:text-accent-blue transition duration-300">Contact</a>
+            </div>
+
+            <!-- Tombol Menu Mobile -->
+            <button id="menu-button" class="md:hidden text-text-light focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </nav>
+
+        <!-- Menu Mobile (Tersembunyi secara default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-secondary-dark p-4">
+            <a href="#home" class="block py-2 text-text-light hover:text-accent-blue border-b border-primary-dark" onclick="toggleMenu()">Home</a>
+            <a href="#about" class="block py-2 text-text-light hover:text-accent-blue border-b border-primary-dark" onclick="toggleMenu()">About</a>
+            <a href="#services" class="block py-2 text-text-light hover:text-accent-blue border-b border-primary-dark" onclick="toggleMenu()">Services</a>
+            <a href="#portfolio" class="block py-2 text-text-light hover:text-accent-blue border-b border-primary-dark" onclick="toggleMenu()">Portfolio</a>
+            <a href="#contact" class="block py-2 text-text-light hover:text-accent-blue" onclick="toggleMenu()">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Bagian Hero (Tidak dianimasikan karena ini bagian pertama) -->
+        <section id="home" class="relative overflow-hidden min-h-screen flex items-center pt-24 pb-12 md:pb-0">
+            <!-- Container utama dengan grid responsif -->
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 items-center gap-10 z-10">
+                
+                <!-- Kolom Kiri: Teks dan Sosial Media -->
+                <div class="text-center md:text-left p-4 md:p-0">
+                    <p class="text-xl text-text-light mb-2">Hello, I am</p>
+                    <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-6 leading-tight">Mexcel Satoru</h1>
+                    
+                    <!-- Area Teks Berkedip (Efek Animasi Typewriter) -->
+                    <div class="h-8 mb-8 flex justify-center md:justify-start">
+                        <span class="text-2xl font-medium text-accent-blue flex items-center">
+                            <i class="fas fa-laptop-code mr-2"></i>
+                            <span id="typewriter-text"></span>
+                            <span class="typing-cursor"></span>
+                        </span>
+                    </div>
+
+                    <!-- Tautan Sosial Media -->
+                    <div class="flex space-x-4 justify-center md:justify-start mb-8">
+                        <a href="https://www.facebook.com/share/1CXS5v4jMF/" class="w-10 h-10 bg-secondary-dark hover:bg-accent-blue text-text-light hover:text-primary-dark rounded-full flex items-center justify-center transition duration-300 shadow-md">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@kazukraaa_?_t=ZS-8y9OcuWOI48&_r=1" class="w-10 h-10 bg-secondary-dark hover:bg-accent-blue text-text-light hover:text-primary-dark rounded-full flex items-center justify-center transition duration-300 shadow-md">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                        <a href="https://www.instagram.com/mexcelmanu__/profilecard/?igsh=MTIxeWl4Z2xhdDB5bg==" class="w-10 h-10 bg-secondary-dark hover:bg-accent-blue text-text-light hover:text-primary-dark rounded-full flex items-center justify-center transition duration-300 shadow-md">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-secondary-dark hover:bg-accent-blue text-text-light hover:text-primary-dark rounded-full flex items-center justify-center transition duration-300 shadow-md">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Tombol CV -->
+                    <a href="#" class="inline-block px-8 py-3 bg-accent-blue text-primary-dark font-bold rounded-full hover:bg-opacity-90 transition duration-300 shadow-lg">
+                        Download CV
+                    </a>
+
+                    <p class="mt-4 text-sm text-text-light/70">TikTok: @kazukraaa_</p>
+
+                </div>
+
+                <!-- Kolom Kanan: Gambar & Bentuk Geometris -->
+                <div class="relative flex justify-center md:justify-end min-h-[400px]">
+                    <!-- Bentuk biru yang memotong -->
+                    <div class="absolute inset-0 bg-accent-blue hero-clip-path md:clip-path-custom opacity-20 md:opacity-100 transform -translate-x-1/2 md:translate-x-0"></div>
+                    
+                    <!-- Gambar (Placeholder untuk karakter anime) -->
+                    <div class="absolute right-0 top-1/2 transform -translate-y-1/2 w-64 h-96 md:w-full md:max-w-md bg-secondary-dark rounded-xl shadow-2xl overflow-hidden flex items-center justify-center">
+                        <img src="https://i.pinimg.com/736x/c8/b7/41/c8b7413ccd33544ab59691a09a7b4107.jpg" 
+                             alt="Gojo Satoru - Web Designer" 
+                             class="w-full h-full object-cover opacity-70"
+                             onerror="this.onerror=null;this.src='https://placehold.co/400x600/161b22/00BFFF?text=Karakter+Gojo'"
+                        />
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Bagian About Me -->
+        <section id="about" class="py-20 bg-secondary-dark">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 items-center gap-10 fade-in-section">
+                <!-- Kolom Kiri: Gambar About Me (Gojo 2) -->
+                <div class="relative flex justify-center">
+                    <div class="w-64 h-64 md:w-80 md:h-80 bg-primary-dark rounded-2xl shadow-xl overflow-hidden">
+                        <img src="https://i.pinimg.com/736x/c8/b7/41/c8b7413ccd33544ab59691a09a7b4107.jpg" 
+                             alt="About Me Image" 
+                             class="w-full h-full object-cover opacity-80"
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x800/0d1117/00BFFF?text=Karakter+Gojo+2'"
+                        />
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Teks About Me -->
+                <div class="text-center md:text-left">
+                    <h2 class="text-4xl font-bold text-text-light mb-4 border-b-4 border-accent-blue/50 inline-block pb-1">About Me</h2>
+                    <p class="text-text-light/80 mb-6 leading-relaxed">
+                        Hello! My name is Mexcel, a passionate and curious student currently studying at STIKOM . I have a strong interest in web development and enjoy building simple websites in my spare time. What started as a hobby quickly turned into a growing passion, as I began exploring HTML, CSS, and other web technologies to bring my ideas to life.
+                    </p>
+                    <button class="px-6 py-2 bg-accent-blue text-primary-dark font-semibold rounded-full hover:opacity-90 transition duration-300 shadow-md">
+                        Read More
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Bagian Services -->
+        <section id="services" class="py-20 bg-primary-dark">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 fade-in-section">
+                <h2 class="text-4xl font-bold text-center text-text-light mb-12 border-b-4 border-accent-blue/50 inline-block pb-1 mx-auto">My Services</h2>
+                
+                <!-- Grid Kartu Layanan -->
+                <div class="grid md:grid-cols-3 gap-8">
+                    
+                    <!-- Kartu 1: Web Development -->
+                    <div class="bg-secondary-dark p-8 rounded-xl shadow-xl border-t-4 border-accent-blue hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                        <div class="text-3xl text-accent-blue mb-4">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-text-light mb-3">Web Development</h3>
+                        <p class="text-text-light/70 mb-5">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                        </p>
+                        <button class="text-accent-blue font-medium hover:underline">Read More</button>
+                    </div>
+
+                    <!-- Kartu 2: Graphic Design -->
+                    <div class="bg-secondary-dark p-8 rounded-xl shadow-xl border-t-4 border-accent-blue hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                        <div class="text-3xl text-accent-blue mb-4">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-text-light mb-3">Graphic Design</h3>
+                        <p class="text-text-light/70 mb-5">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                        </p>
+                        <button class="text-accent-blue font-medium hover:underline">Read More</button>
+                    </div>
+
+                    <!-- Kartu 3: Digital Marketing -->
+                    <div class="bg-secondary-dark p-8 rounded-xl shadow-xl border-t-4 border-accent-blue hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                        <div class="text-3xl text-accent-blue mb-4">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-text-light mb-3">Digital Marketing</h3>
+                        <p class="text-text-light/70 mb-5">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                        </p>
+                        <button class="text-accent-blue font-medium hover:underline">Read More</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Bagian Portfolio/Project -->
+        <section id="portfolio" class="py-20 bg-secondary-dark">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 fade-in-section">
+                <h2 class="text-4xl font-bold text-center text-text-light mb-12 border-b-4 border-accent-blue/50 inline-block pb-1 mx-auto">Latest Project</h2>
+                
+                <!-- Grid Galeri Proyek -->
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Item Proyek 1 -->
+                    <div class="relative group overflow-hidden rounded-xl shadow-lg">
+                        <img src="image.png" 
+                             alt="Proyek Web 1" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x400/0d1117/00BFFF?text=Proyek+Web+1'"
+                        />
+                        <!-- Overlay Proyek -->
+                        <div class="absolute inset-0 bg-accent-blue/80 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-center items-center p-4">
+                            <h3 class="text-xl font-bold text-primary-dark">Web Design</h3>
+                            <p class="text-sm text-primary-dark/80 mb-3 text-center">Deskripsi singkat proyek di sini.</p>
+                            <a href="https://23120091php.my.id/Portofolio/" class="text-primary-dark text-2xl hover:text-white transition duration-200">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Item Proyek 2 -->
+                    <div class="relative group overflow-hidden rounded-xl shadow-lg">
+                        <img src="https://placehold.co/600x400/0d1117/00BFFF?text=Proyek+Aplikasi+2" 
+                             alt="Proyek Aplikasi 2" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x400/0d1117/00BFFF?text=Proyek+Aplikasi+2'"
+                        />
+                        <div class="absolute inset-0 bg-accent-blue/80 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-center items-center p-4">
+                            <h3 class="text-xl font-bold text-primary-dark">Mobile App</h3>
+                            <p class="text-sm text-primary-dark/80 mb-3 text-center">Deskripsi singkat proyek di sini.</p>
+                            <a href="https://23120091php.my.id/komunitas/" class="text-primary-dark text-2xl hover:text-white transition duration-200">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Item Proyek 3 -->
+                    <div class="relative group overflow-hidden rounded-xl shadow-lg">
+                        <img src="https://placehold.co/600x400/0d1117/00BFFF?text=Proyek+Branding+3" 
+                             alt="Proyek Branding 3" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x400/0d1117/00BFFF?text=Proyek+Branding+3'"
+                        />
+                        <div class="absolute inset-0 bg-accent-blue/80 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-center items-center p-4">
+                            <h3 class="text-xl font-bold text-primary-dark">Branding</h3>
+                            <p class="text-sm text-primary-dark/80 mb-3 text-center">Deskripsi singkat proyek di sini.</p>
+                            <a href="" class="text-primary-dark text-2xl hover:text-white transition duration-200">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Item Proyek 4 -->
+                    <div class="relative group overflow-hidden rounded-xl shadow-lg">
+                        <img src="https://placehold.co/600x400/0d1117/00BFFF?text=Proyek+Grafis+4" 
+                             alt="Proyek Grafis 4" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x400/0d1117/00BFFF?text=Proyek+Grafis+4'"
+                        />
+                        <div class="absolute inset-0 bg-accent-blue/80 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-center items-center p-4">
+                            <h3 class="text-xl font-bold text-primary-dark">Graphic Design</h3>
+                            <p class="text-sm text-primary-dark/80 mb-3 text-center">Deskripsi singkat proyek di sini.</p>
+                            <a href="#" class="text-primary-dark text-2xl hover:text-white transition duration-200">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Item Proyek 5 -->
+                    <div class="relative group overflow-hidden rounded-xl shadow-lg">
+                        <img src="https://placehold.co/600x400/0d1117/00BFFF?text=Proyek+Desain+5" 
+                             alt="Proyek Desain 5" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x400/0d1117/00BFFF?text=Proyek+Desain+5'"
+                        />
+                        <div class="absolute inset-0 bg-accent-blue/80 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-center items-center p-4">
+                            <h3 class="text-xl font-bold text-primary-dark">UI/UX</h3>
+                            <p class="text-sm text-primary-dark/80 mb-3 text-center">Deskripsi singkat proyek di sini.</p>
+                            <a href="#" class="text-primary-dark text-2xl hover:text-white transition duration-200">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Item Proyek 6 -->
+                    <div class="relative group overflow-hidden rounded-xl shadow-lg">
+                        <img src="https://placehold.co/600x400/0d1117/00BFFF?text=Proyek+Desain+6" 
+                             alt="Proyek Desain 6" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x400/0d1117/00BFFF?text=Proyek+Desain+6'"
+                        />
+                        <div class="absolute inset-0 bg-accent-blue/80 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-center items-center p-4">
+                            <h3 class="text-xl font-bold text-primary-dark">Logo Design</h3>
+                            <p class="text-sm text-primary-dark/80 mb-3 text-center">Deskripsi singkat proyek di sini.</p>
+                            <a href="#" class="text-primary-dark text-2xl hover:text-white transition duration-200">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Bagian Testimonial -->
+        <section id="testimonial" class="py-20 bg-primary-dark">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 fade-in-section">
+                <h2 class="text-4xl font-bold text-center text-text-light mb-16 border-b-4 border-accent-blue/50 inline-block pb-1 mx-auto">Valuable Testimonial</h2>
+                
+                <div id="testimonial-container" class="relative max-w-3xl mx-auto">
+                    <div id="testimonial-card" class="bg-secondary-dark p-8 rounded-2xl shadow-2xl relative border-l-4 border-r-4 border-accent-blue/50 transition-all duration-500 ease-in-out">
+                        <div class="flex flex-col items-center text-center">
+                            
+                            <!-- Foto Profil Testimonial -->
+                            <img id="testimonial-photo" src="" 
+                                 alt="Foto Klien" 
+                                 class="w-24 h-24 rounded-full object-cover mb-4 ring-4 ring-accent-blue"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/100x100/0d1117/00BFFF?text=Foto'"
+                            />
+
+                            <!-- Nama Klien -->
+                            <h3 id="testimonial-name" class="text-xl font-semibold text-accent-blue mb-2"></h3>
+                            
+                            <!-- Teks Testimonial -->
+                            <p id="testimonial-text" class="text-text-light/80 italic leading-relaxed"></p>
+                            
+                        </div>
+                    </div>
+                    
+                    <!-- Tombol Navigasi -->
+                    <button id="prev-btn" class="absolute top-1/2 -left-12 transform -translate-y-1/2 text-2xl text-accent-blue hover:text-white transition duration-300 hidden md:block">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button id="next-btn" class="absolute top-1/2 -right-12 transform -translate-y-1/2 text-2xl text-accent-blue hover:text-white transition duration-300 hidden md:block">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+
+                </div>
+                
+                <!-- Indikator Dots -->
+                <div id="testimonial-dots" class="flex justify-center mt-6 space-x-2">
+                    <!-- Dots akan ditambahkan oleh JS -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 7. Bagian Contact Me (Formulir) -->
+        <section id="contact" class="py-20 bg-secondary-dark">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl fade-in-section">
+                <h2 class="text-4xl font-bold text-center text-text-light mb-12 border-b-4 border-accent-blue/50 inline-block pb-1 mx-auto">Contact Me!</h2>
+                
+                <form id="contact-form" class="bg-primary-dark p-8 rounded-xl shadow-2xl">
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <!-- Full Name -->
+                        <input type="text" placeholder="Full Name" required 
+                               class="w-full p-3 bg-secondary-dark border border-secondary-dark focus:border-accent-blue rounded-lg text-text-light placeholder-text-light/50 outline-none transition duration-300" />
+                        
+                        <!-- Email Address -->
+                        <input type="email" placeholder="Email Address" required 
+                               class="w-full p-3 bg-secondary-dark border border-secondary-dark focus:border-accent-blue rounded-lg text-text-light placeholder-text-light/50 outline-none transition duration-300" />
+                        
+                        <!-- Mobile Number -->
+                        <input type="tel" placeholder="Mobile Number" 
+                               class="w-full p-3 bg-secondary-dark border border-secondary-dark focus:border-accent-blue rounded-lg text-text-light placeholder-text-light/50 outline-none transition duration-300" />
+                        
+                        <!-- Email Subject -->
+                        <input type="text" placeholder="Email Subject" required 
+                               class="w-full p-3 bg-secondary-dark border border-secondary-dark focus:border-accent-blue rounded-lg text-text-light placeholder-text-light/50 outline-none transition duration-300" />
+                    </div>
+
+                    <!-- Your Message -->
+                    <textarea placeholder="Your Message" rows="5" required 
+                              class="w-full p-3 bg-secondary-dark border border-secondary-dark focus:border-accent-blue rounded-lg text-text-light placeholder-text-light/50 outline-none transition duration-300 mb-6"></textarea>
+
+                    <!-- Tombol Kirim -->
+                    <div class="text-center">
+                        <button type="submit" class="px-10 py-3 bg-accent-blue text-primary-dark font-bold rounded-full hover:bg-opacity-90 transition duration-300 shadow-lg">
+                            Send Message
+                        </button>
+                        <p id="message-status" class="mt-4 text-sm text-text-light/70 hidden">Pesan Anda telah terkirim (Ini hanya simulasi).</p>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-dark py-6 border-t border-secondary-dark">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-text-light/50">
+            <p>mexcelmanu__ | All Rights Reserved. Dibuat oleh Mexcel Satoru.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript untuk interaksi dan animasi -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ------------------------------------
+            // 1. Typewriter Effect (Efek Mengetik)
+            // ------------------------------------
+            const textToType = ["Web Designer", "Progremer", " I,M Developer"]; // Daftar teks untuk di-type
+            const typewriterElement = document.getElementById('typewriter-text');
+            let textIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            
+            function typeWriter() {
+                const currentText = textToType[textIndex];
+                
+                if (isDeleting) {
+                    // Hapus karakter
+                    typewriterElement.textContent = currentText.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    // Tambah karakter
+                    typewriterElement.textContent = currentText.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                let typingSpeed = 150; 
+                
+                if (isDeleting) {
+                    typingSpeed /= 2; // Hapus lebih cepat
+                }
+                
+                if (!isDeleting && charIndex === currentText.length) {
+                    typingSpeed = 2000; // Jeda di akhir pengetikan
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    textIndex = (textIndex + 1) % textToType.length; // Pindah ke teks berikutnya
+                    typingSpeed = 500; // Jeda sebelum mengetik teks baru
+                }
+
+                setTimeout(typeWriter, typingSpeed);
+            }
+
+            // Mulai efek mengetik
+            typeWriter();
+
+
+            // ------------------------------------
+            // 2. Carousel Testimonial (dengan Transisi)
+            // ------------------------------------
+            const testimonials = [
+                {
+                    name: "Yuji Itadori",
+                    text: "Kerja yang sangat luar biasa! Desain Gojo sangat intuitif dan modern. Dia mengubah ide kami menjadi kenyataan yang indah. Sangat direkomendasikan!",
+                    photo: "https://i.pinimg.com/1200x/01/36/2e/01362ece72fb60a34881d4efd4de0888.jpg"
+                },
+                {
+                    name: "Megumi Fushiguro",
+                    text: "Hasilnya melebihi ekspektasi. Responsif, cepat, dan Gojo selalu memberikan komunikasi yang jelas di setiap langkah. Profesionalisme terbaik!",
+                    photo: "https://i.pinimg.com/1200x/5a/b5/9c/5ab59ca8fca09b23054b997eb338384e.jpg"
+                },
+                {
+                    name: "Nobara Kugisaki",
+                    text: "Portofolio kami terlihat fantastis! Warna accent-blue-nya benar-benar menonjol dan memberikan kesan berani. Kami pasti akan bekerja dengannya lagi.",
+                    photo: "https://i.pinimg.com/736x/28/d2/98/28d298fdb71488b99b2597cf4f36154b.jpg"
+                }
+            ];
+
+            let currentTestimonialIndex = 0;
+            
+            // Elemen Testimonial
+            const testimonialCard = document.getElementById('testimonial-card');
+            const testimonialName = document.getElementById('testimonial-name');
+            const testimonialText = document.getElementById('testimonial-text');
+            const testimonialPhoto = document.getElementById('testimonial-photo');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const dotsContainer = document.getElementById('testimonial-dots');
+
+            // Fungsi untuk memperbarui testimonial dengan animasi fade
+            function updateTestimonial(index) {
+                // Nonaktifkan tombol untuk mencegah klik cepat
+                prevBtn.disabled = true;
+                nextBtn.disabled = true;
+                
+                // Transisi CSS sudah diatur pada testimonial-card
+                testimonialCard.style.opacity = '0';
+                testimonialCard.style.transform = 'translateY(10px)';
+
+                setTimeout(() => {
+                    currentTestimonialIndex = index;
+                    const t = testimonials[index];
+                    
+                    // Perbarui konten
+                    testimonialName.textContent = t.name;
+                    testimonialText.textContent = `"${t.text}"`;
+                    testimonialPhoto.src = t.photo;
+                    
+                    // Perbarui dots
+                    document.querySelectorAll('.dot').forEach((dot, i) => {
+                        dot.classList.remove('bg-accent-blue');
+                        dot.classList.add('bg-text-light/30');
+                        if (i === index) {
+                            dot.classList.add('bg-accent-blue');
+                        }
+                    });
+
+                    // Animasi: Fade in
+                    testimonialCard.style.opacity = '1';
+                    testimonialCard.style.transform = 'translateY(0)';
+
+                    // Aktifkan kembali tombol setelah animasi selesai
+                    setTimeout(() => {
+                        prevBtn.disabled = false;
+                        nextBtn.disabled = false;
+                    }, 500); // Durasi transisi 500ms
+                }, 300); // Waktu yang dibutuhkan untuk fade out
+            }
+
+            // Event listener untuk tombol navigasi testimonial
+            prevBtn.addEventListener('click', () => {
+                let newIndex = currentTestimonialIndex - 1;
+                if (newIndex < 0) {
+                    newIndex = testimonials.length - 1;
+                }
+                updateTestimonial(newIndex);
+            });
+
+            nextBtn.addEventListener('click', () => {
+                let newIndex = currentTestimonialIndex + 1;
+                if (newIndex >= testimonials.length) {
+                    newIndex = 0;
+                }
+                updateTestimonial(newIndex);
+            });
+
+            // Inisialisasi Dots
+            testimonials.forEach((_, index) => {
+                const dot = document.createElement('span');
+                dot.classList.add('dot', 'w-3', 'h-3', 'rounded-full', 'cursor-pointer', 'transition-colors', 'duration-300', 'hover:bg-accent-blue');
+                dot.addEventListener('click', () => updateTestimonial(index));
+                dotsContainer.appendChild(dot);
+            });
+
+            // Tampilkan testimonial pertama saat dimuat
+            updateTestimonial(0);
+
+
+            // ------------------------------------
+            // 3. JavaScript untuk Menu Mobile
+            // ------------------------------------
+            const menuButton = document.getElementById('menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            function toggleMenu() {
+                mobileMenu.classList.toggle('hidden');
+                // Mengubah ikon bar menjadi X
+                const icon = menuButton.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            }
+
+            menuButton.addEventListener('click', toggleMenu);
+
+
+            // ------------------------------------
+            // 4. Animasi Fade-in on Scroll (Intersection Observer)
+            // ------------------------------------
+            const sections = document.querySelectorAll('.fade-in-section');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 // Bagian terlihat 15% untuk memicu animasi
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); // Hentikan observasi setelah terlihat
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+
+            // ------------------------------------
+            // 5. JavaScript untuk Simulasi Form
+            // ------------------------------------
+            const contactForm = document.getElementById('contact-form');
+            const messageStatus = document.getElementById('message-status');
+
+            contactForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                // Tampilkan pesan sukses dan reset form (simulasi)
+                messageStatus.classList.remove('hidden');
+                contactForm.reset();
+                
+                // Sembunyikan pesan setelah beberapa detik
+                setTimeout(() => {
+                    messageStatus.classList.add('hidden');
+                }, 5000); 
+            });
+        });
+    </script>
+</body>
+</html>
